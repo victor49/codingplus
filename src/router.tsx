@@ -10,6 +10,11 @@ import ResetPasswordPage from "@/pages/public/ResetPasswordPage";
 import DashboardPage from "@/pages/app/DashboardPage";
 import { PlaceholderPage } from "@/pages/app/PlaceholderPage";
 import NotFoundPage from "@/pages/NotFoundPage";
+import DiagnosticsListPage from "@/pages/app/diagnostics/DiagnosticsListPage";
+import DiagnosticWizardPage from "@/pages/app/diagnostics/DiagnosticWizardPage";
+import DiagnosticDetailPage from "@/pages/app/diagnostics/DiagnosticDetailPage";
+import DiagnosticContinuePage from "@/pages/app/diagnostics/DiagnosticContinuePage";
+import DiagnosticComparePage from "@/pages/app/diagnostics/DiagnosticComparePage";
 
 export function AppRoutes() {
   return (
@@ -32,6 +37,13 @@ export function AppRoutes() {
       >
         <Route index element={<Navigate to={ROUTES.dashboard} replace />} />
         <Route path="dashboard" element={<DashboardPage />} />
+
+        {/* Diagnósticos — motor compartido (filtrado por RLS según rol) */}
+        <Route path="diagnosticos" element={<DiagnosticsListPage />} />
+        <Route path="diagnosticos/nuevo" element={<DiagnosticWizardPage />} />
+        <Route path="diagnosticos/comparar" element={<DiagnosticComparePage />} />
+        <Route path="diagnosticos/:id" element={<DiagnosticDetailPage />} />
+        <Route path="diagnosticos/:id/wizard" element={<DiagnosticContinuePage />} />
 
         {/* Admin */}
         <Route
@@ -62,7 +74,7 @@ export function AppRoutes() {
           path="admin/diagnosticos"
           element={
             <ProtectedRoute requiredRoles={["admin"]}>
-              <PlaceholderPage title="Diagnósticos" description="Consulta todos los diagnósticos realizados." />
+              <DiagnosticsListPage />
             </ProtectedRoute>
           }
         />
@@ -96,7 +108,7 @@ export function AppRoutes() {
           path="evaluador/diagnosticos"
           element={
             <ProtectedRoute requiredRoles={["admin", "evaluador"]}>
-              <PlaceholderPage title="Diagnósticos" description="Crea y ejecuta diagnósticos." />
+              <DiagnosticsListPage />
             </ProtectedRoute>
           }
         />
@@ -106,7 +118,7 @@ export function AppRoutes() {
           path="cliente/diagnosticos"
           element={
             <ProtectedRoute requiredRoles={["admin", "cliente"]}>
-              <PlaceholderPage title="Mis diagnósticos" description="Histórico de diagnósticos de tu empresa." />
+              <DiagnosticsListPage />
             </ProtectedRoute>
           }
         />
