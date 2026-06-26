@@ -4,16 +4,32 @@
  * Genera este archivo una vez conectes Supabase con:
  *   npx supabase gen types typescript --project-id <id> > src/types/database.types.ts
  *
- * Mientras tanto, dejamos un placeholder permisivo para que el proyecto compile.
+ * Mientras tanto, dejamos un esquema permisivo para que supabase-js
+ * acepte cualquier tabla del proyecto sin romper la compilación.
+ * El dominio se sigue tipando vía `src/types/domain.ts`.
  */
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Row = Record<string, any>;
+
 export interface Database {
   public: {
-    Tables: Record<string, { Row: Record<string, unknown>; Insert: Record<string, unknown>; Update: Record<string, unknown> }>;
-    Views: Record<string, { Row: Record<string, unknown> }>;
-    Functions: Record<string, { Args: Record<string, unknown>; Returns: unknown }>;
-    Enums: Record<string, string>;
-    CompositeTypes: Record<string, Record<string, unknown>>;
+    Tables: {
+      [key: string]: {
+        Row: Row;
+        Insert: Row;
+        Update: Row;
+        Relationships: [];
+      };
+    };
+    Views: {
+      [key: string]: { Row: Row; Relationships: [] };
+    };
+    Functions: {
+      [key: string]: { Args: Row; Returns: unknown };
+    };
+    Enums: { [key: string]: string };
+    CompositeTypes: { [key: string]: Row };
   };
 }
