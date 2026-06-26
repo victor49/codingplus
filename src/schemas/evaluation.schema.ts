@@ -5,7 +5,7 @@ export const evaluationInfoSchema = z.object({
   company_id: z.string().uuid("Empresa requerida"),
   questionnaire_id: z.string().uuid("Cuestionario requerido"),
   evaluator_id: z.string().uuid().nullable().optional(),
-  notes: z.string().trim().max(2000).optional().default(""),
+  notes: z.string().trim().max(2000).optional(),
   scheduled_at: z.string().optional().nullable(),
 });
 export type EvaluationInfoInput = z.infer<typeof evaluationInfoSchema>;
